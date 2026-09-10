@@ -137,7 +137,7 @@ do_install() {
 
     # Build the Rust binary
     echo "  Building Rust binary..."
-    (cd "$RUST_PROJECT" && cargo build --release)
+    (cd "$RUST_PROJECT" && cargo build --release --locked)
 
     # Stop the running instance before replacing the binary. On Linux this
     # avoids "text file busy"; on macOS overwriting a running binary in place
@@ -152,6 +152,7 @@ do_install() {
 
     # Install default config (if not present)
     if [ ! -f "$CONFIG_FILE" ]; then
+        mkdir -p "$(dirname "$CONFIG_FILE")"
         cp "$SCRIPT_DIR/aws-auth-monitor.json" "$CONFIG_FILE"
         echo "  Installed $CONFIG_FILE"
     else

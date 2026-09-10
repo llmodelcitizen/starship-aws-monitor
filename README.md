@@ -18,6 +18,9 @@ The built-in Starship `[aws]` module shows AWS info even when credentials are ex
 
 ## Installation
 
+Requires Rust 1.93 or newer (including Cargo). The installer builds with the
+checked-in lockfile to keep dependency versions reproducible.
+
 ```bash
 ./install.sh
 ```
