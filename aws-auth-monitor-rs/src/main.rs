@@ -41,9 +41,9 @@ aso() {
     fi
 
     local authenticated
-    authenticated=$(python3 -c "import json; print(json.load(open('$status_file')).get('authenticated', False))" 2>/dev/null)
+    authenticated=$(jq -r '.authenticated' "$status_file" 2>/dev/null)
 
-    if [[ "$authenticated" == "True" ]]; then
+    if [[ "$authenticated" == "true" ]]; then
         echo "Logging out..."
         aws sso logout
     else
